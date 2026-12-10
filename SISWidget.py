@@ -41,7 +41,7 @@ class SISWidget(BasicWidget):
             ["" , int],
             ["Mod_q" , int],
             ["Norm_Type" , str , "2_Norm" , "infty_Norm"],
-            ["expected norm" , int],
+            ["expected norm" , float],
             ["Security" , int]
         ]
         config2 = [
@@ -51,7 +51,7 @@ class SISWidget(BasicWidget):
             ["Secret_Dim m" , int],
             ["Mod_q" , int],
             ["Norm_Type" , str , "2_Norm" , "infty_Norm"],
-            ["expected norm" , int],
+            ["expected norm" , float],
             ["Security" , int]
         ]
         if self.paramlist[0].text() == "SIS":

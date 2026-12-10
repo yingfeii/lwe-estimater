@@ -2,14 +2,17 @@ from .reduction import *
 from .util import *
 from math import exp , erf , inf
 
-def sis_core_svp(n , m, q , v , norm_type , reduction_model = Reduction()):
-    logvol = n*log(q) /(m)
+def sis_core_svp(n , m, q , v , norm_type):
+    reduction_model = Reduction("CORE_SVP")
+    logvol = n * log(q) / m
     if norm_type == "2_norm":
-        for beta in range(45 , m):
+        d = min(int(round((2*n*log(q,2))/log(v,2))), m)
+        logvol = n * log(q) / d
+        for beta in range(40 , d):
             delta = (1 / (2 * (beta - 1))) * log(beta / (2 * pi * e) * (pi * beta) ** (1 / beta))
-            if m*delta+ logvol < log(v):
+            if (d-1)*delta+ logvol < log(v):
                 print('beta' , beta)
-                return beta , reduction_model.pro_bkz_gsa(m , beta)
+                return beta , reduction_model.pro_bkz_gsa(d , beta)
     elif norm_type == "inf_norm":
         print(n , m,q, v)
         mincost = inf
